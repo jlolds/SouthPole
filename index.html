@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Pole Rescue War Game - June 2016</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #c31432 0%, #240b36 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f0f0f0;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: none;
+            font-size: 1em;
+            font-weight: 600;
+        }
+        
+        .tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .tab.active {
+            background: white;
+            color: #c31432;
+            border-bottom: 3px solid #c31432;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .alert-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .danger-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .role-card {
+            background: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .role-card h3 {
+            color: #c31432;
+            margin-bottom: 10px;
+        }
+        
+        .decision-point {
+            background: white;
+            border: 2px solid #6c757d;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .decision-point h3 {
+            background: #6c757d;
+            color: white;
+            padding: 10px;
+            margin: -20px -20px 15px -20px;
+            border-radius: 6px 6px 0 0;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            border-left: 3px solid #c31432;
+        }
+        
+        .timeline-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -36px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: #c31432;
+            border-radius: 50%;
+        }
+        
+        .considerations {
+            background: #e9ecef;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        
+        .considerations ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .considerations li {
+            margin: 8px 0;
+        }
+        
+        h2 {
+            color: #2a5298;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        h3 {
+            color: #495057;
+            margin: 20px 0 10px 0;
+        }
+        
+        ul, ol {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        strong {
+            color: #c31432;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 2px solid #dee2e6;
+            font-size: 0.9em;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧊 South Pole Rescue War Game</h1>
+            <p>Managing Crisis in Extreme Conditions: June 2016</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('scenario')">Scenario</button>
+            <button class="tab" onclick="showTab('roles')">Roles</button>
+            <button class="tab" onclick="showTab('decisions')">Decision Points</button>
+        </div>
+        
+        <div class="content">
+            <div id="scenario" class="tab-content active">
+                <h2>Crisis Scenario Overview</h2>
+                <p>It is mid-June 2016, and the Antarctic continent is in the grip of its darkest winter. At the Amundsen-Scott South Pole Station, operated by the National Science Foundation (NSF), 48 people are "wintering over"—cut off from the outside world until the scheduled return of supply flights in late October.</p>
+                
+                <div class="danger-box">
+                    <strong>URGENT:</strong> Two Lockheed Martin contract employees have developed serious medical conditions that cannot be adequately treated on-site, even with the station's physician and telemedicine capabilities. Medical experts consulted by NSF have determined that evacuation is necessary to save their lives or prevent serious permanent harm.
+                </div>
+                
+                <h2>Environmental Realities</h2>
+                <div class="info-box">
+                    <ul>
+                        <li><strong>Temperature:</strong> -60°C to -75°C (-76°F to -103°F) without wind chill</li>
+                        <li><strong>Darkness:</strong> 24-hour darkness since late March; won't see sunlight until late October</li>
+                        <li><strong>Altitude:</strong> Station sits at 2,800 meters (9,200 feet), creating physiological stress</li>
+                        <li><strong>Weather:</strong> Unpredictable storms can ground flights for days; temperature must stay above -75°C for Twin Otter operations</li>
+                        <li><strong>Distance:</strong> 2,400 km (1,500 miles) from nearest base (Rothera, British Antarctic Survey)</li>
+                        <li><strong>Runway:</strong> No paved runway—only groomed/compacted snow marked by fuel drums</li>
+                    </ul>
+                </div>
+                
+                <h2>Historical Context</h2>
+                <p>In the 60-year history of Amundsen-Scott Station, there have been only TWO previous mid-winter evacuations:</p>
+                <ul>
+                    <li><strong>April 2001:</strong> Dr. Ronald Shemenski (gallbladder condition)</li>
+                    <li><strong>September 2003:</strong> Barry McCue (gallbladder condition)</li>
+                </ul>
+                <p>Both missions were flown by Kenn Borek Air using Twin Otter aircraft. Even those evacuations occurred earlier or later in the winter—never at the darkest point of the year (late June, just after the winter solstice).</p>
+                
+                <div class="alert-box">
+                    <strong>Complicating Factor:</strong> In January 2013, a Kenn Borek Air Twin Otter crashed into the Queen Alexandra Range, killing all three crew members. The cause was never definitively determined. This tragedy is fresh in everyone's minds.
+                </div>
+                
+                <h2>The Twin Otter Challenge</h2>
+                <p>Only the de Havilland Twin Otter can make this flight. Unlike military C-130s that fly Antarctic missions in summer, the Twin Otter's simple hydraulics and rugged design can handle extreme cold. However:</p>
+                <ul>
+                    <li>Maximum range: 1,287 km (800 miles)</li>
+                    <li>Distance to South Pole from Rothera: 2,400 km (1,500 miles)</li>
+                    <li>Solution: Install extra fuel tanks, creating a "point of no return" 4-5 hours into the flight</li>
+                    <li>Flight time: 10 hours each way</li>
+                    <li>Navigation: No direct radio communication with South Pole for most of the flight; must relay through McMurdo Station</li>
+                </ul>
+                
+                <h2>Your Mission</h2>
+                <p>Your team must decide whether and how to execute this rescue mission. The clock is ticking, the patients' conditions are deteriorating, and every decision carries life-or-death consequences—for the patients and potentially for the flight crew.</p>
+            </div>
+            
+            <div id="roles" class="tab-content">
+                <h2>Team Roles (4-5 Students)</h2>
+                
+                <div class="role-card">
+                    <h3>Role 1: NSF Director of Polar Programs (Kelly Falkner)</h3>
+                    <p><strong>Your Responsibilities:</strong></p>
+                    <ul>
+                        <li>Overall decision authority for the U.S. Antarctic Program</li>
+                        <li>Balance safety of both patients and flight crew</li>
+                        <li>Manage Congressional and public scrutiny</li>
+                        <li>Coordinate with NSF Director France Córdova and White House if needed</li>
+                    </ul>
+                    <p><strong>Your Constraints:</strong></p>
+                    <ul>
+                        <li>Limited budget (rescue cost not disclosed but substantial)</li>
+                        <li>History of criticized decisions (2011 stroke case where evacuation was denied)</li>
+                        <li>NSF's reputation and future Antarctic operations at stake</li>
+                    </ul>
+                </div>
+                
+                <div class="role-card">
+                    <h3>Role 2: Kenn Borek Air Chief Pilot (Wallace Dobchuk)</h3>
+                    <p><strong>Your Responsibilities:</strong></p>
+                    <ul>
+                        <li>Assess flight feasibility and safety</li>
+                        <li>Make final go/no-go decisions at each stage</li>
+                        <li>Protect your crew's safety while attempting the mission</li>
+                        <li>Manage aircraft limitations and technical challenges</li>
+                    </ul>
+                    <p><strong>Your Constraints:</strong></p>
+                    <ul>
+                        <li>Company lost three crew members in 2013 Antarctic crash</li>
+                        <li>Small company—your pilots are also friends and colleagues</li>
+                        <li>Contractual obligation to NSF, but crew safety is paramount</li>
+                        <li>Limited aircraft capabilities (range, cold tolerance)</li>
+                    </ul>
+                </div>
+                
+                <div class="role-card">
+                    <h3>Role 3: South Pole Station Manager / Medical Officer</h3>
+                    <p><strong>Your Responsibilities:</strong></p>
+                    <ul>
+                        <li>Provide accurate assessment of patients' medical conditions</li>
+                        <li>Prepare station for aircraft arrival (runway, fuel drums, heating equipment)</li>
+                        <li>Manage morale of remaining 46 station personnel</li>
+                        <li>Coordinate emergency response teams for potential aircraft incident</li>
+                    </ul>
+                    <p><strong>Your Constraints:</strong></p>
+                    <ul>
+                        <li>Limited medical capabilities on-site</li>
+                        <li>Patients are your colleagues—personal relationships involved</li>
+                        <li>Station operations cannot be compromised</li>
+                        <li>If rescue fails, you must continue caring for patients through October</li>
+                    </ul>
+                </div>
+                
+                <div class="role-card">
+                    <h3>Role 4: Weather / Operations Coordinator</h3>
+                    <p><strong>Your Responsibilities:</strong></p>
+                    <ul>
+                        <li>Monitor weather conditions across 2,400 km flight path</li>
+                        <li>Coordinate with U.S. Navy weather specialists and Antarctic forecasters</li>
+                        <li>Identify "weather windows" for safe flight operations</li>
+                        <li>Manage logistics (fuel, backup aircraft at Rothera, search-and-rescue readiness)</li>
+                    </ul>
+                    <p><strong>Your Constraints:</strong></p>
+                    <ul>
+                        <li>Antarctic weather is notoriously unpredictable</li>
+                        <li>Forecasting accuracy decreases with distance and time</li>
+                        <li>Once aircraft reaches "point of no return," commitment is absolute</li>
+                        <li>Coordination spans multiple time zones and agencies</li>
+                    </ul>
+                </div>
+                
+                <div class="role-card">
+                    <h3>Role 5: Lockheed Martin / Public Affairs Representative (Optional)</h3>
+                    <p><strong>Your Responsibilities:</strong></p>
+                    <ul>
+                        <li>Represent contractor interests (patients are Lockheed Martin employees)</li>
+                        <li>Manage media relations and public messaging</li>
+                        <li>Balance transparency with patient privacy (HIPAA considerations)</li>
+                        <li>Coordinate with families (who may pressure for immediate evacuation)</li>
+                    </ul>
+                    <p><strong>Your Constraints:</strong></p>
+                    <ul>
+                        <li>Cannot reveal patient identities or medical conditions</li>
+                        <li>Prior cases (1999 Nielsen case, 2011 Douceur case) set precedents and expectations</li>
+                        <li>Social media and 24-hour news cycle create public pressure</li>
+                        <li>Every statement will be scrutinized</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div id="decisions" class="tab-content">
+                <h2>Critical Decision Points</h2>
+                <p>Your team will work through these decisions sequentially. At each point, you must reach consensus or escalate to higher authority.</p>
+                
+                <div class="decision-point">
+                    <h3>Decision Point 1: GO / NO-GO for Mission Authorization</h3>
+                    <p><strong>Situation:</strong> Medical consultants have reviewed the cases. Both patients need hospitalization, but their conditions are not immediately life-threatening. They could potentially survive until October, but with risk of serious complications or death.</p>
+                    
+                    <div class="considerations">
+                        <strong>Considerations:</strong>
+                        <ul>
+                            <li>Is the medical need sufficient to justify the risk to flight crew?</li>
+                            <li>What if you authorize the mission and crew members die?</li>
+                            <li>What if you don't authorize it and patients die or suffer permanent harm?</li>
+                            <li>Can you ethically ask contractors to risk their lives for government employees?</li>
+                            <li>How do you balance the 2013 crash memory against historical success?</li>
+                            <li>What criteria should determine when a rescue is "worth it"?</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Your Decision:</strong> Authorize the mission, delay for more information, or decline to proceed?</p>
+                </div>
+                
+                <div class="decision-point">
+                    <h3>Decision Point 2: Weather Window Assessment</h3>
+                    <p><strong>Situation:</strong> Two Twin Otters have reached Punta Arenas, Chile. Weather across the Drake Passage is stormy. Forecasters predict a possible 48-hour window starting in 2 days, but confidence is only 70%. If you wait for better certainty, the window may close entirely.</p>
+                    
+                    <div class="considerations">
+                        <strong>Considerations:</strong>
+                        <ul>
+                            <li>Patients' conditions are stable but deteriorating slowly</li>
+                            <li>Waiting for better weather could mean missing the opportunity entirely</li>
+                            <li>70% confidence—is that acceptable? What's your threshold?</li>
+                            <li>Pilots have final authority but look to you for guidance</li>
+                            <li>Drake Passage has killed experienced mariners and pilots</li>
+                            <li>One plane stays at Rothera as backup—does this mitigate risk enough?</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Your Decision:</strong> Launch now, wait for better conditions, or abort the mission?</p>
+                </div>
+                
+                <div class="decision-point">
+                    <h3>Decision Point 3: The Point of No Return</h3>
+                    <p><strong>Situation:</strong> The Twin Otter departed Rothera and has been flying for 4.5 hours. They're approaching the point where they won't have enough fuel to return to Rothera. Weather at South Pole is currently acceptable (-68°C, light winds), but a storm system is developing that could arrive in 6-8 hours. If they land and can't take off due to weather, everyone—patients and crew—could be stranded.</p>
+                    
+                    <div class="considerations">
+                        <strong>Considerations:</strong>
+                        <ul>
+                            <li>Forecast uncertainty increases with time—the 6-8 hour prediction could be wrong</li>
+                            <li>If stranded, aircraft can't be warmed easily and may be damaged by cold</li>
+                            <li>Station has capacity to support 4 extra people, but it complicates everything</li>
+                            <li>Turning back now means patients remain at Pole until next attempt (weeks away?)</li>
+                            <li>Push forward commits you absolutely—no second chances</li>
+                            <li>Crew in aircraft has best situational awareness but needs guidance</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Your Decision:</strong> Direct the aircraft to continue or return to Rothera?</p>
+                </div>
+                
+                <div class="decision-point">
+                    <h3>Decision Point 4: Departure Timing</h3>
+                    <p><strong>Situation:</strong> The aircraft landed successfully. Patients are aboard and stable. Crew slept overnight at station. Aircraft needs 2 hours of warming (engines, hydraulics) before flight. Current conditions are acceptable, but the storm forecast remains uncertain. You could depart immediately after warming, or wait 12 hours to better assess the storm track.</p>
+                    
+                    <div class="considerations">
+                        <strong>Considerations:</strong>
+                        <ul>
+                            <li>Departing immediately gives maximum buffer before storm arrives</li>
+                            <li>Waiting provides better weather intelligence but reduces escape window</li>
+                            <li>Crew is fatigued from 10-hour inbound flight and limited sleep</li>
+                            <li>Patients are medically stable for travel but deteriorating slowly</li>
+                            <li>If storm arrives while aircraft is warming, you're stuck for days</li>
+                            <li>Once airborne, you can't turn back—fuel won't allow it</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Your Decision:</strong> Depart ASAP, wait for better weather intelligence, or extend stay?</p>
+                </div>
+                
+                <div class="decision-point">
+                    <h3>Decision Point 5: Public Communication Strategy</h3>
+                    <p><strong>Situation:</strong> Media has gotten wind of the mission. Reporters are asking for details. Families are anxious. The 1999 Jerri Nielsen breast cancer case created extensive public interest in South Pole medical dramas. The 2011 Douceur stroke case, where NSF declined to evacuate, generated intense criticism.</p>
+                    
+                    <div class="considerations">
+                        <strong>Considerations:</strong>
+                        <ul>
+                            <li>Patient privacy (HIPAA) vs. public interest in taxpayer-funded operations</li>
+                            <li>Real-time reporting could pressure decision-making</li>
+                            <li>If mission fails, every decision will be second-guessed publicly</li>
+                            <li>Families have rights to information but may leak to press</li>
+                            <li>Social media makes information control nearly impossible</li>
+                            <li>Transparency builds trust; secrecy breeds suspicion</li>
+                        </ul>
+                    </div>
+                    
+                    <p><strong>Your Decision:</strong> Full disclosure, minimal information, or complete media blackout until mission completes?</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>South Pole Rescue War Game | Based on actual events, June 2016</p>
+            <p>For educational use in "How to Manage Large US Government Crises"</p>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
